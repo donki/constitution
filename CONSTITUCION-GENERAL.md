@@ -13,7 +13,7 @@
 > `constitution/`. **Se editan aquí**: una copia suelta en la carpeta de trabajo se queda vieja sin
 > que nadie se entere.
 >
-> **Última actualización: 2026-11-03**
+> **Última actualización: 2026-12-10**
 
 ---
 
@@ -470,6 +470,24 @@ pruebas de lógica (§8.6).
   en Android (≈ 2 min por app) y rápidas en Windows (≈ 10 s).
 - **Cifras**: número de pruebas de interfaz y tiempo de la tanda, en el README y en la ficha de la app
   en la web, aparte de las de §8.6 (no suman a la cobertura de código).
+
+### 8.8 El código mínimo: skill ponytail
+
+*(Josep, 2026-12-10.)* Todo trabajo de programación con un asistente se hace con la skill **ponytail**
+(`github.com/DietrichGebert/ponytail`, MIT) en su nivel normal (`full`): el cambio más pequeño que
+resuelve el problema entero.
+
+- **Antes de escribir**, se lee el código que toca el cambio y quién lo usa. Luego, la primera opción que
+  valga: no hacerlo si nadie lo ha pedido, reutilizar lo que ya hay en la app o en `Shared/`, la
+  biblioteca estándar o la plataforma, una dependencia ya instalada y, solo entonces, código nuevo.
+- **Nunca se recorta**: validación de lo que llega de fuera, errores que evitan perder datos, seguridad,
+  accesibilidad ni nada de lo que se ha pedido.
+- Un atajo con un límite conocido se marca en el código: `shortcut: <límite>, <cuándo cambiarlo>`.
+- **Si choca con esta constitución, manda la constitución.** En particular, las pruebas y la cobertura
+  son las de §8.6 y §8.7, no la prueba única que pide la skill.
+- **Instalación**: solo las skills (`ponytail`, `ponytail-review`, `ponytail-audit` y `ponytail-debt`) en
+  `~/.claude/skills/`, sin los hooks del plugin, que ejecutan código en cada mensaje. Versión 5.3.3,
+  commit `2f9ecb8`; para actualizarla se lee antes lo que cambia.
 
 ## 9. Cómo se registran las tareas
 
