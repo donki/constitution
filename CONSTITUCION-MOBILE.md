@@ -19,7 +19,7 @@
 > - **En desarrollo (1): Family Together** *(desde 2026-09-27)*: localización familiar para Android, con
 >   servidor Supabase propio y avisos por FCM. Sus reglas propias, en la sección 10.
 >
-> **Última actualización: 2026-09-27**
+> **Última actualización: 2026-12-13**
 
 ---
 
@@ -333,3 +333,47 @@ Reglas: **nunca inventar** lo que hicieron o dijeron los verificadores; lo que s
 consola (si la usaron, comentarios, fallos en Android Vitals) va marcado con ⚠ para que Josep lo
 compruebe antes de enviarlo. El fichero se crea al subir una app nueva a la prueba cerrada y se pone
 al día en cada versión que cambie lo que dice (cambios, número de pruebas).
+
+## 12. Avisos técnicos de Google Play: barras, orientación y tamaño del DEX
+
+Regla del 2026-12-13, tras el correo de Play del 2026-12-10 (plazo **15-2-2027**). Se cumple en toda
+app de Android **antes de su primera versión en producción** y no se deshace después.
+
+1. **Nada de atributos obsoletos de las barras del sistema.** Ni `android:statusBarColor` ni
+   `android:navigationBarColor` en los `styles.xml`: desde Android 15 no hacen nada y Play los marca
+   como obsoletos para «extremo a extremo». El contenido se coloca con *insets*.
+2. **Orientación sin bloquear.** Ni `ScreenOrientation` en `[Activity]` ni `android:screenOrientation`
+   en el manifiesto: en tablets y plegables con Android 16 el bloqueo se ignora. La actividad declara
+   los `ConfigurationChanges` (`ScreenSize | Orientation | ScreenLayout | SmallestScreenSize`…) para
+   que girar no la reinicie, y **todas las pantallas se repasan en horizontal**.
+3. **R8 encendido y el DEX por debajo de 10 MB.** Play exige un 25 % de optimización, reducción y
+   ofuscación a las apps con más de 10 MB de DEX
+   ([requisito](https://support.google.com/googleplay/android-developer/answer/18852573)). En .NET no
+   se puede ofuscar (el `proguard_xamarin.cfg` del SDK trae `-dontobfuscate`), así que el objetivo es
+   **bajar de 10 MB**, lo que deja a la app fuera de la exigencia. Se mide con los `.dex` del AAB.
+   Receta:
+   - En el `PropertyGroup` de Release Android, `<AndroidLinkTool>r8</AndroidLinkTool>`.
+   - Un `Platforms\Android\proguard.cfg` (solo `-dontwarn **`) metido con
+     `<ProguardConfiguration Include="Platforms\Android\proguard.cfg" />`. Las clases puente
+     (`crc64…`) y las enlazadas las conserva el SDK.
+   - **`AndroidLinkMode` no puede ser `None`.** Con `None` el SDK no genera las reglas que conservan
+     las clases Java enlazadas, y R8 quita `com.microsoft.maui.PlatformInterop`: la app compila y se
+     cierra al abrirse. Se usa `SdkOnly`, que solo recorta el SDK de .NET, nunca el código de la app
+     (Hiker, 2026-12-13).
+   - **Si aun así no baja de 10 MB**, el culpable son las reglas `-keep` genéricas que el SDK escribe
+     en `proguard_project_references.cfg` para cada clase enlazada. Un target
+     `BeforeTargets="_CompileToDalvik"` borra con una expresión regular las de los paquetes que solo
+     usa Java por dentro (Tink; en Family Together también `androidx.constraintlayout.core`).
+     Plantilla: target `SocQuitarKeepTink` de `Mobile/FileManager/FileManager.csproj`.
+   - Se aprovecha para llevar también 32 bits:
+     `<RuntimeIdentifiers>android-arm;android-arm64;android-x64</RuntimeIdentifiers>`.
+   - **Prueba:** APK universal con bundletool desde el AAB firmado e instalado en un móvil real;
+     repaso de **todas** las pantallas, en vertical y en horizontal. R8 rompe al ejecutar, no al
+     compilar.
+   - **Firma en Play:** Task Manager y TDT Online suben con su clave propia (§2). El AAB sin firmar se
+     firma con `jarsigner` y `Shared/socratic-taskmanager-upload.keystore` (alias `taskmanager`) o
+     `Shared/socratic-tdtonline-upload.keystore` (alias `tdtonline`).
+
+Resultados del 2026-12-13 (MB de DEX): Uninstaller 15,6→8,2 · TXT Reader 14,8→6,7 · PDF Reader
+14,8→8,3 · Music Player 15,4→8,5 · File Manager 20,5→9,3 · Credentials 16,4→8,1 · Task Manager
+16,2→8,1 · TDT Online 13,4→5,7 · Family Together 19,8→9,8 · SMS Forwarder 14,9→8,6 · Hiker 15,2→8,1.
