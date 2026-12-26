@@ -19,7 +19,7 @@
 > - **En desarrollo (1): Family Together** *(desde 2026-09-27)*: localización familiar para Android, con
 >   servidor Supabase propio y avisos por FCM. Sus reglas propias, en la sección 10.
 >
-> **Última actualización: 2026-12-13**
+> **Última actualización: 2026-12-26**
 
 ---
 
@@ -365,6 +365,10 @@ app de Android **antes de su primera versión en producción** y no se deshace d
      `BeforeTargets="_CompileToDalvik"` borra con una expresión regular las de los paquetes que solo
      usa Java por dentro (Tink; en Family Together también `androidx.constraintlayout.core`).
      Plantilla: target `SocQuitarKeepTink` de `Mobile/FileManager/FileManager.csproj`.
+   - **El DEX se mide en cada versión nueva de File Manager y de Family Together** *(Josep, 2026-12-26)*:
+     son las dos más cerca del límite (9,3 y 9,8 MB) y una biblioteca nueva puede hacerlas pasar. Se
+     suman los `base/dex/*.dex` del AAB **antes de subirlo**; la cifra se apunta en el CHANGELOG de la
+     versión y, si llega a 10 MB, no se sube hasta bajarla.
    - Se aprovecha para llevar también 32 bits:
      `<RuntimeIdentifiers>android-arm;android-arm64;android-x64</RuntimeIdentifiers>`.
    - **Prueba:** APK universal con bundletool desde el AAB firmado e instalado en un móvil real;
