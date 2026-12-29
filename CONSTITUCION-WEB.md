@@ -125,7 +125,7 @@ Reglas:
 - **Toda aplicación del catálogo está en la web.** Solo quedan fuera dos casos: el **repositorio es
   privado**, o la aplicación **está a medias** (no se puede descargar ni usar). En cuanto deja de
   estarlo, entra en el mismo ciclo: ficha en `contenido/apps/`, `build.py --publicar` y commit.
-  Hoy fuera: sOC the Game (a medias), RemoteSoc (privado) y sOC Lucia (decisión de Josep del
+  Hoy fuera: sOC the Game (a medias) y sOC Lucia (decisión de Josep del
   2026-09-25: su ficha sigue en el repo con `- publicar: no`, que es como se saca una app de la web
   sin perder su texto).
 - **En cada cambio de cualquier aplicación se mira si hay que actualizar la web** (General §8): su
