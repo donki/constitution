@@ -9,11 +9,13 @@
 > + anexos A-D). Este documento es la capa de arriba: lo que aplica a todo el catálogo y lo que se ha
 > aprendido trabajando.
 >
+> Lo que es de una sola aplicación está en el `CONSTITUCION.md` de su repositorio (sección 10).
+>
 > Los cuatro documentos viven en este repositorio, que cada aplicación monta como submódulo
 > `constitution/`. **Se editan aquí**: una copia suelta en la carpeta de trabajo se queda vieja sin
 > que nadie se entere.
 >
-> **Última actualización: 2026-11-03**
+> **Última actualización: 2027-01-01**
 
 ---
 
@@ -25,10 +27,9 @@
 2. **Sin anuncios, sin rastreadores, sin analítica.** Esto no tiene excepción ni la tendrá. No se
    mide al usuario, no se le perfila y no se vende nada de lo suyo.
    *Avisos al momento (FCM):* cuando una función necesita que un aviso llegue enseguida con la app
-   cerrada (el SOS de Family Together), se admite **Firebase Cloud Messaging y solo Messaging**: nada de
-   Analytics, Crashlytics ni ningún otro módulo de Firebase. Los mensajes son solo de datos, sin
-   texto legible, y su uso consta en la política de privacidad y en la ficha
-   ([Mobile §10](CONSTITUCION-MOBILE.md)).
+   cerrada, se admite **Firebase Cloud Messaging y solo Messaging**: nada de Analytics, Crashlytics ni
+   ningún otro módulo de Firebase. Los mensajes son solo de datos, sin texto legible, y su uso consta
+   en la constitución de la aplicación, en la política de privacidad y en la ficha.
 3. **Privacidad primero: local por defecto.** El procesamiento es local y las aplicaciones se usan
    sin cuenta. Nada sale del dispositivo salvo lo que el usuario configure explícitamente y
    entienda. Si un requisito choca con esto, gana la privacidad.
@@ -43,19 +44,9 @@
      y en la ficha de la tienda, y los tres tienen que decir lo mismo.
    - Sigue sin haber anuncios, rastreadores ni analítica (principio 2).
 
-   *Hoy son dos. **Task Manager**: sin cuenta no hay manera de saber que el móvil y el portátil son
-   la misma persona, y sin eso no hay tareas compartidas. **Family Together** (localización familiar,
-   desde el 2026-09-27): su razón de ser es que los miembros de un grupo cerrado vean dónde está cada
-   uno, y eso no existe sin servidor. Las demás aplicaciones no tienen cuenta ni servidor, y el
-   catálogo no se mueve hacia ahí por defecto.*
-
-   **Excepción registrada — Family Together, usuario anónimo** *(2026-09-27)*: en lugar de exigir una
-   cuenta de Google o Microsoft, se entra con un **usuario anónimo de Supabase** creado en el primer
-   arranque, sin pedir nada. Vincularlo a Google o Microsoft es **opcional** y sirve solo para
-   recuperarlo en otro móvil. Se admite porque cada persona usa un solo móvil y pedir cuenta a toda
-   la familia (niños, abuelos) frena justo lo que la app tiene que hacer. Sigue sin haber cuentas ni
-   contraseñas nuestras, y lo demás de este principio se cumple igual. Detalle en
-   [Mobile §10](CONSTITUCION-MOBILE.md).
+   Qué aplicaciones tienen cuenta o servidor, por qué y con qué excepciones se registra en la
+   constitución de cada una (sección 10). Las demás no tienen ni una cosa ni la otra, y el catálogo no
+   se mueve hacia ahí por defecto.
 5. **Gratis y completo.** No hay funciones de pago ni recortes artificiales.
 6. **Ninguna imagen que pueda infringir derechos de autor o de imagen.** En las fichas de las
    tiendas, la web, los README, los iconos y cualquier material de la aplicación solo van imágenes
@@ -488,3 +479,16 @@ Las tareas viven en la carpeta `sOCProjects`, fuera de los repositorios:
   índice). La historia de lo hecho está en el CHANGELOG y en el git de cada aplicación, no aquí.
 - Lo que Josep dice que ha hecho se borra igual, en el momento.
 - Todos llevan **fecha de última actualización** en la cabecera.
+
+## 10. Lo que es de una sola aplicación, en su propia constitución
+
+*(Josep, 2027-01-01.)* Estos documentos solo llevan reglas **comunes**. Lo que obliga a una sola
+aplicación (su servidor, sus datos, sus permisos, su firma, sus excepciones) va en el fichero
+**`CONSTITUCION.md` de la raíz de su repositorio**, al lado del submódulo `constitution/`.
+
+- La de la aplicación **amplía** la común. Solo la contradice donde lo dice expresamente, como
+  excepción, con la fecha y el motivo.
+- Una regla que empieza a valer para dos o más aplicaciones sube aquí y se quita de ellas.
+- Aquí se puede citar una aplicación como **ejemplo** de por qué existe una regla o como
+  **implementación de referencia**, pero no para regularla.
+- Una aplicación sin nada propio no necesita el fichero.

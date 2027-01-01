@@ -3,23 +3,14 @@
 > Amplía la [constitución general](CONSTITUCION-GENERAL.md). El detalle técnico está en
 > [constitucion.md](constitucion.md), **Anexo A**.
 >
-> Alcance: las 9 apps en .NET MAUI de `Mobile/`. Cada una tiene por objetivo **Android, Windows o
-> los dos**, con el mismo proyecto (Anexo A.1); lo de Android se aplica a las que van a Android y lo
-> de Windows (EXE + MSIX, Microsoft Store, carpeta en OneDrive) a las que van a Windows.
+> Alcance: las aplicaciones de `Mobile/`. Cada una tiene por objetivo **Android, Windows o los dos**,
+> con el mismo proyecto (Anexo A.1); lo de Android se aplica a las que van a Android y lo de Windows
+> (EXE + MSIX, Microsoft Store, carpeta en OneDrive) a las que van a Windows.
 >
-> - **En Google Play (8):** FileManager, Hiker, MusicPlayer, PDFReader, QuitSmoke, SMSForwarder,
->   TXTReader, Uninstaller. Todo lo de firma, ficha, permisos y publicación es para estas.
-> - **También en Windows (Microsoft Store): Uninstaller** *(desde 2026-09-18)*.
-> - **Fuera de Play (1): Task Manager.** Se reparte por APK (`C:\ID\OneDrive\TaskManager`) y es la
->   única que además tiene **cliente de escritorio** (WPF, `TaskManager.Desktop`) y **servidor**
->   (Supabase). Le aplican la firma y el versionado de aquí; lo de la consola de Play, solo el día
->   que se publique — y ese día hay que repasar antes la política de privacidad (ver
->   [Web §2](CONSTITUCION-WEB.md)) y las secciones 4 y 5 de la
->   [constitución general](CONSTITUCION-GENERAL.md).
-> - **En desarrollo (1): Family Together** *(desde 2026-09-27)*: localización familiar para Android, con
->   servidor Supabase propio y avisos por FCM. Sus reglas propias, en la sección 10.
+> Lo que es de una sola aplicación está en el `CONSTITUCION.md` de su repositorio
+> ([General §10](CONSTITUCION-GENERAL.md)).
 >
-> **Última actualización: 2026-12-26**
+> **Última actualización: 2027-01-01**
 
 ---
 
@@ -37,8 +28,8 @@
 - **Todas las apps se firman con la misma clave que File Manager**, sin excepciones:
   `Mobile/Shared/socratic.keystore`, alias `smsforwarder`
   (SHA1 `C1:CF:43:32:98:3B:A0:DA:B5:70:7C:13:DF:98:7A:DC:CD:60:E2:A4`). Las 8 apps la usan, Music
-  Player incluido. **Ninguna app tiene *upload key* propia** (salvo las dos excepciones heredadas
-  de abajo): si alguna aparece firmada con otra
+  Player incluido. **Ninguna app tiene *upload key* propia** (salvo las excepciones de abajo): si
+  alguna aparece firmada con otra
   clave, se corrige para que use la de File Manager — nunca al revés — y se comprueba que su csproj
   importe `..\Shared\signing.props` sin sobrescribir `AndroidSigningKeyStore` ni
   `AndroidSigningKeyAlias`.
@@ -58,11 +49,8 @@
   de firma que otra app de la cuenta: File Manager**. Solo se puede mientras la app no tenga
   ninguna versión subida y no hay API para hacerlo: lo hace Josep en la consola. Después, el AAB
   firmado con la compartida sube por la API como en el resto.
-- **Excepciones heredadas, que no se repiten**: Task Manager
-  (`Mobile/Shared/socratic-taskmanager-upload.keystore`, alias `taskmanager`) y TDT Online
-  (`socratic-tdtonline-upload.keystore`, alias `tdtonline`) se dieron de alta con clave de subida
-  propia antes de esta regla, y en Play ya no se puede cambiar. Sus AAB para Play van con esa
-  clave; lo que se instala por USB, con la compartida.
+- **Excepciones**: dos aplicaciones se dieron de alta con clave de subida propia antes de esta regla y
+  en Play ya no se puede cambiar. Cada una lo dice en su `CONSTITUCION.md`; no se repite en ninguna más.
 - **La clave no se puede perder.** Si se pierde hay que pedirle a Google un *upload key reset*,
   con la espera que eso supone. El certificado público para esa solicitud está exportado en
   `Mobile/Shared/upload_certificate.pem` y en
@@ -136,9 +124,6 @@
    - **Antes de cada publicación** se revisa si Google ha movido la exigencia; si la ha movido, se
      sube la API objetivo **antes** de compilar el AAB, no después del rechazo.
    - Hay **prórroga solicitable hasta el 1-nov-2026** desde *Estado de las políticas* en la consola.
-   - Estado a 2026-08-28: las 8 apps en API 36. `Hiker` y `QuitSmoke` estaban en `net9.0-android`
-     (resolvía a 35) y se corrigieron ese día; `TXTReader` está en `net10.0-android`, que ya
-     resuelve a 36, pero conviene fijarlo explícito por lo dicho arriba.
    - Referencia: https://support.google.com/googleplay/android-developer/answer/11926878
 
 3. **Pista de prueba cerrada**: `alpha`. Todas las apps llevan los mismos grupos de testers.
@@ -220,33 +205,9 @@ Notas de la API:
     atrás: `AppShell.OnBackButtonPressed` (referencia: `Mobile/FileManager/AppShell.xaml.cs`).
   - Se prueba en el móvil con el gesto y con el botón de atrás, en cada pantalla.
 
-## 8. Task Manager: cuenta, servidor y cifrado
+## 8. *(Movida)*
 
-La única aplicación del catálogo con cuenta y con servidor. Se documenta aquí porque es lo que hay
-que poder consultar sin abrir el código, y porque tiene que **coincidir palabra por palabra** con la
-política de privacidad ([Web §2](CONSTITUCION-WEB.md)) y con lo que diga la ficha el día que se
-publique.
-
-- **Entrada obligatoria** con una cuenta que el usuario ya tiene: Google o Microsoft (OAuth 2.0 con
-  PKCE contra el proveedor, no contra el servidor). Nunca vemos la contraseña. Microsoft está escrito
-  y activado en el servidor pero **oculto** hasta completar una entrada real.
-- **Servidor:** Supabase, región `eu-west-2` (Londres, Reino Unido). Único tercero, como alojamiento.
-- **Qué se guarda arriba:** `tasks`, `task_lists`, `task_steps`, `task_attachments`, `profiles`,
-  `groups`, `group_members` y `deletions` (apuntes de baja: identificador y fecha, **sin texto**).
-- **Qué va cifrado** (sección 5 de la [general](CONSTITUCION-GENERAL.md)): título, notas, etiquetas,
-  nombre de lista, título de paso, nombre y dirección de adjunto, nombre de grupo, apodo de miembro,
-  y del perfil el nombre, el correo y la foto. AES-256-GCM, prefijo `enc1:`.
-- **Qué NO va cifrado, a propósito:** fechas, marcas, números, identificadores, el `join_code` de un
-  grupo (es por donde se busca) y el hash de su clave (hay que compararlo). Los bytes de un fichero
-  adjunto se guardan tal cual; lo cifrado es su nombre.
-- **Con qué clave:** lo del usuario, con su identificador de `profiles`; lo que cuelga de un grupo
-  —sus tareas, su nombre y los apodos—, con el identificador del grupo.
-- **La autorización se comprueba arriba**, con RLS por fila. Que el cliente no pida algo no protege.
-- **Sin servidor la aplicación sigue funcionando**: los datos están también en el dispositivo; lo que
-  se pierde es la sincronización.
-- **El aviso entre dispositivos no es inmediato** y es una decisión, no una carencia por hacer: una
-  pasada en segundo plano cada 30 minutos más el botón de refrescar. Un aviso instantáneo exigiría
-  FCM y un proyecto de Firebase.
+Cuenta, servidor y cifrado de Task Manager: en el `CONSTITUCION.md` de su repositorio.
 
 ## 9. Pruebas en dispositivo
 
@@ -260,47 +221,10 @@ publique.
   `INSTALL_FAILED_UPDATE_INCOMPATIBLE` (firma de Play ≠ upload key). Hay que desinstalar primero.
 
 
-## 10. Family Together: usuario anónimo, servidor propio, avisos y ubicación
+## 10. *(Movida)*
 
-Excepciones registradas el 2026-09-27 (ver [General §1.2 y §1.4](CONSTITUCION-GENERAL.md)) y reglas
-que solo aplican a esta app.
-
-- **Usuario anónimo de Supabase** al primer arranque, sin pedir nada: solo un nombre visible y,
-  si quiere, un avatar. **Vincular Google o Microsoft es opcional** y sirve para recuperar el
-  usuario en un móvil nuevo. Se verifica el id_token en una Edge Function propia (JWKS del
-  proveedor) y al recuperar se pasan los grupos al usuario del móvil nuevo; nunca se fusionan dos
-  usuarios, y una cuenta ya vinculada a otro se rechaza con aviso. Lo técnico, en su README.
-- **Servidor**: **de momento, un proyecto de supabase.com** (decisión de Josep, 2026-09-27). El
-  destino es Supabase autoalojado (Apache 2.0) en Oracle Cloud Always Free, región de la UE,
-  distinta de la de Task Manager; pasar de uno a otro es URL y claves, no código. **Sin copia de seguridad diaria fuera de la
-  instancia no se pasa a producción.** Solo el 443 abierto; SSH con clave; Studio y la base sin
-  acceso público. Sin servidor la app no funciona: su razón de ser es compartir.
-- **RLS en todas las tablas**, pertenencia por `EXISTS` sobre los miembros, y las altas (unirse,
-  aprobar, expulsar, recuperar) solo por funciones `SECURITY DEFINER` que comprueban el rol. Una
-  prueba con un usuario de otro grupo no debe devolver nada.
-- **Cifrado (General §5)**: nombre del grupo, nombre visible y avatar de cada miembro, nombre de
-  zona **y también las coordenadas** (la base no las necesita: las zonas se detectan en el móvil),
-  con la clave del grupo y el prefijo `enc1:`. La clave del grupo **nunca pasa en claro por el
-  servidor**: se entrega de móvil a móvil cifrada con ECDH (P-256). En claro solo fechas,
-  identificadores, batería y el código de invitación.
-- **Una posición se escribe por cada grupo** donde se comparte, cifrada con su clave: así la pausa
-  se cumple en origen (lo registrado en pausa en A nunca llega a A) y el historial de cada grupo es
-  solo suyo. Retención de **30 días**, borrado por `pg_cron`.
-- **FCM, solo Messaging** (sin Analytics ni Crashlytics): mensajes **solo de datos** con el
-  identificador del grupo y del evento; el texto visible se monta en el móvil. **Sin temas**: los
-  destinatarios los calcula el servidor en el momento del envío. El token es **del móvil**: al
-  cambiar de usuario en un móvil se reasigna y se borra del anterior; un `UNREGISTERED` lo borra.
-  Cada evento lleva un identificador único y el móvil descarta repetidos. Canales Android separados
-  para SOS, zonas y solicitudes.
-- **Mapa**: MapLibre GL JS (BSD-3) **empaquetado dentro de la app**, no desde un CDN, con el estilo
-  vectorial de OpenFreeMap sin clave. Nada de Google Maps ni Google Play Services para el mapa.
-- **Ubicación en segundo plano**: servicio en primer plano de tipo `location` (el de Hiker), umbral
-  de 25 m, lecturas con precisión peor de 25 m descartadas, cola local sin conexión que se envía
-  con la hora original. Guía para excluirla del ahorro de batería del fabricante.
-- **Solo el último móvil que ha entrado comparte ubicación**: al recuperar la cuenta en otro móvil,
-  el anterior deja de enviar.
-- **Permisos**: ubicación precisa y en segundo plano, servicio en primer plano de tipo location,
-  notificaciones y cámara (QR). Todos con declaración en Play Console, vídeo sin cortes y en la ficha.
+Usuario anónimo, servidor, avisos y ubicación de Family Together: en el `CONSTITUCION.md` de su
+repositorio.
 
 ## 11. Paso a producción en Google Play: el cuestionario, preparado en cada app
 
@@ -365,19 +289,13 @@ app de Android **antes de su primera versión en producción** y no se deshace d
      `BeforeTargets="_CompileToDalvik"` borra con una expresión regular las de los paquetes que solo
      usa Java por dentro (Tink; en Family Together también `androidx.constraintlayout.core`).
      Plantilla: target `SocQuitarKeepTink` de `Mobile/FileManager/FileManager.csproj`.
-   - **El DEX se mide en cada versión nueva de File Manager y de Family Together** *(Josep, 2026-12-26)*:
-     son las dos más cerca del límite (9,3 y 9,8 MB) y una biblioteca nueva puede hacerlas pasar. Se
-     suman los `base/dex/*.dex` del AAB **antes de subirlo**; la cifra se apunta en el CHANGELOG de la
-     versión y, si llega a 10 MB, no se sube hasta bajarla.
+   - **Una aplicación cerca del límite mide el DEX en cada versión**, antes de subir el AAB (la suma de
+     los `base/dex/*.dex`): la cifra se apunta en el CHANGELOG y, si llega a 10 MB, no se sube hasta
+     bajarla. Cuáles son lo dice su `CONSTITUCION.md`.
    - Se aprovecha para llevar también 32 bits:
      `<RuntimeIdentifiers>android-arm;android-arm64;android-x64</RuntimeIdentifiers>`.
    - **Prueba:** APK universal con bundletool desde el AAB firmado e instalado en un móvil real;
      repaso de **todas** las pantallas, en vertical y en horizontal. R8 rompe al ejecutar, no al
      compilar.
-   - **Firma en Play:** Task Manager y TDT Online suben con su clave propia (§2). El AAB sin firmar se
-     firma con `jarsigner` y `Shared/socratic-taskmanager-upload.keystore` (alias `taskmanager`) o
-     `Shared/socratic-tdtonline-upload.keystore` (alias `tdtonline`).
-
-Resultados del 2026-12-13 (MB de DEX): Uninstaller 15,6→8,2 · TXT Reader 14,8→6,7 · PDF Reader
-14,8→8,3 · Music Player 15,4→8,5 · File Manager 20,5→9,3 · Credentials 16,4→8,1 · Task Manager
-16,2→8,1 · TDT Online 13,4→5,7 · Family Together 19,8→9,8 · SMS Forwarder 14,9→8,6 · Hiker 15,2→8,1.
+   - **Firma en Play:** las que tienen clave de subida propia (§2) firman el AAB sin firmar con
+     `jarsigner` y su keystore, como dice su `CONSTITUCION.md`.

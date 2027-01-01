@@ -15,6 +15,9 @@ de trabajo se queda vieja sin que nadie se entere.
 | [CONSTITUCION-WEB.md](CONSTITUCION-WEB.md) | Sitio público, política de privacidad y servicios de servidor. |
 | [constitucion.md](constitucion.md) | El detalle técnico exhaustivo: secciones 1-24 y anexos A-E. |
 
+Lo que es de **una sola aplicación** no está aquí: va en el `CONSTITUCION.md` de la raíz de su
+repositorio ([General §10](CONSTITUCION-GENERAL.md)).
+
 Las de categoría **amplían** la general y nunca la contradicen. Si alguna vez se contradicen, manda
 la general y se corrige la otra en el mismo commit.
 

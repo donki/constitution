@@ -5,7 +5,7 @@
 >
 > Alcance: `Web/socraticweb` y cualquier sitio o servicio web del proyecto.
 >
-> **Última actualización: 2026-09-29**
+> **Última actualización: 2027-01-01**
 
 ---
 
@@ -32,11 +32,10 @@
   dispositivo y las que sincronizan, que necesitan cuenta y servidor. Así una app nueva no obliga a
   reescribirla, y la que sí toca al detalle es su ficha de Play.
 - **Excepción: una app que trata datos de otro tipo lleva su propio apartado** (Josep, 2026-09-29).
-  Cuando lo que hace no cabe en los casos genéricos —hoy **Family Together**: comparte la ubicación
-  con un grupo, sin cuenta, y pasa por servidor, servicio de avisos y servicios de mapas—, la
-  política le dedica un apartado con su nombre: qué se envía y cada cuánto, cómo se cifra, cuánto se
-  guarda, cómo se borra y **qué terceros lo reciben, con nombre** (la ley lo exige). El resto sigue en
-  genérico.
+  Cuando lo que hace no cabe en los casos genéricos, la política le dedica un apartado con su nombre:
+  qué se envía y cada cuánto, cómo se cifra, cuánto se guarda, cómo se borra y **qué terceros lo
+  reciben, con nombre** (la ley lo exige). El resto sigue en genérico. Qué app lo lleva y qué tiene que
+  decir está en su `CONSTITUCION.md`.
 - **El caso «sincroniza» lleva sus condiciones escritas**: cuenta que el usuario ya tiene, sin ver ni
   guardar contraseñas, contenido **cifrado en el dispositivo antes de salir** y guardado cifrado,
   solo lo que esa función necesita, y sin publicidad, perfiles ni analítica. Hasta el 1-sep-2026 la
@@ -190,8 +189,8 @@ Reglas:
 
 ## 5. Servicios de servidor
 
-Ya hay uno: **Supabase**, para la sincronización de Task Manager. No es un servidor nuestro, pero
-las reglas son las mismas y alguna aprieta más por ser de un tercero.
+Valen igual para un servidor propio que para uno de un tercero, y alguna aprieta más en ese caso. Qué
+servidor usa cada aplicación está en su `CONSTITUCION.md`.
 
 - Se aplica el **Anexo C** del submódulo: HTTPS obligatorio, secretos fuera del repositorio,
   autenticación robusta en cualquier endpoint que ejecute algo, rate-limiting y registro.
@@ -206,4 +205,4 @@ las reglas son las mismas y alguna aprieta más por ser de un tercero.
   (`supabase/NN_loquesea.sql`), aplicados en orden y relanzables. Nada de cambios hechos a mano en
   la consola web que luego nadie sepa reproducir.
 - **Si el servicio deja de estar disponible, la aplicación sigue funcionando**: los datos están
-  también en el dispositivo, y sincronizar es lo que se pierde, no las tareas.
+  también en el dispositivo, y sincronizar es lo que se pierde, no los datos.

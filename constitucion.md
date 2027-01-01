@@ -905,26 +905,3 @@ en cada `.csproj`) con componentes comunes. Una sola fuente de verdad, sin dupli
   nunca un rectángulo de color propio (se vería como un cuadro sobre el color del splash).
 - En Android 12+ el sistema muestra el fondo índigo + el icono de la app; en versiones previas se
   usa el `splash.svg`. Ambos quedan configurados.
-
-# Anexo F — RemoteSoc
-
-RemoteSoc (acceso remoto) forma parte de la familia sOCratic y comparte el **mismo sistema de
-diseño índigo** (Anexo E.5) en todos sus clientes.
-
-## F.1 Cliente Android (`client-android/RemoteSoc.Android`)
-- App Android nativa en C# (sin MAUI/XAML): la paleta vive en `AndroidTheme.cs`. Barra de app /
-  estado, superficies, texto y acentos usan la paleta índigo por rol (Primary `#3525CD`,
-  PrimaryDark `#2A1CB8`, fondos/superficies/texto de E.5). Los indicadores de estado de conexión
-  (verde/ámbar/rojo) se mantienen por ser **semánticos**.
-
-## F.2 Cliente Windows (`client-windows/RemoteSoc.WindowsApp`, WinForms)
-- **Ventana estándar del sistema**: barra de título nativa del SO con sus botones
-  (minimizar/maximizar/cerrar) y borde redimensionable estándar. **Nada** de chrome de ventana
-  personalizado ni barra de título dibujada a mano.
-- **Componentes estándar** de WinForms con su aspecto por defecto donde antes había pintado a medida.
-- Esquema **índigo** en los componentes (acentos, cabeceras, botones primarios `#3525CD` texto
-  blanco); la barra de título nativa no se recolorea. El lienzo de vídeo remoto conserva su fondo
-  oscuro (es el viewport, no cromo).
-- Bajo la barra nativa va la **cabecera índigo** de la familia (`ChromeForm`), con el estado y los botones de icono.
-  Claro u oscuro según Windows; todos los colores salen de `Theme`.
-- Los paquetes que se publican van **sin claves ni direcciones**; las de una instalación se añaden aparte.
