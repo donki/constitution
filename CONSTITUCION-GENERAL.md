@@ -277,8 +277,8 @@ El detalle y el cómo, en la sección 9 del submódulo de gobernanza.
   errores, guía, novedades y aviso legal) y las **fichas y notas de versión de las tiendas**. El
   `PRIVACY.md`, la web y la documentación siguen, como mínimo, en español e inglés.
 - **Detección**: en el primer arranque se usa el idioma del sistema si es uno de los cinco (cualquier
-  `pt` lleva a `pt-BR`); si no, inglés. En Ajustes, el selector ofrece «Sistema» y los cinco, cada uno
-  con su nombre en su propio idioma.
+  `pt` lleva a `pt-BR`); si no, inglés. En Ajustes, el selector ofrece los cinco, cada uno con su
+  bandera y su nombre en su propio idioma.
 - **Un solo registro por idioma**: trato de «tú» en español, *tu* en italiano, *vous* en francés y
   *você* en portugués. Los nombres de las aplicaciones no se traducen.
 - **Las pruebas lo vigilan**: las cinco tablas tienen las mismas claves, ningún texto vacío y los
