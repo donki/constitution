@@ -108,7 +108,7 @@ detallan en los anexos):
   cumplidas ni contenido engañoso, en todos los idiomas soportados.
 - **Aviso legal y exención de responsabilidad (obligatorio):** toda aplicación incluye, de forma
   visible y accesible (p.ej. en la pantalla "Acerca de"), un aviso legal localizado en todos los
-  idiomas soportados (mínimo es/en) que establezca:
+  idiomas soportados (los cinco de General §7) que establezca:
   - El software se entrega "tal como está", sin garantías de ningún tipo, expresas o implícitas.
   - En ningún caso los autores serán responsables de reclamaciones, daños u otras responsabilidades
     derivadas del uso del software.
@@ -147,9 +147,9 @@ detallan en los anexos):
   valores fijos.
 - Mantener las traducciones de la interfaz sincronizadas con la metadata de la tienda/distribución
   en todos los idiomas soportados.
-- **Bilingüe siempre (es/en):** el español y el inglés son idiomas base obligatorios. La interfaz y
-  todos los materiales (ficha de tienda, política de privacidad, notas de versión y aviso legal)
-  deben estar disponibles, como mínimo, en español e inglés.
+- **Cinco idiomas siempre:** español, inglés, francés, italiano y portugués de Brasil
+  ([General §7](CONSTITUCION-GENERAL.md)). La interfaz, la ficha de tienda, las notas de versión y el
+  aviso legal van en los cinco; la política de privacidad, como mínimo, en español e inglés.
 
 ## 9. Persistencia de Datos
 - Coherente con "Privacidad primero" (sección 3): los datos del usuario se almacenan en el

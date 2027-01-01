@@ -49,7 +49,8 @@
 
 ## 5. Idiomas
 
-- Español e inglés obligatorios, con las cadenas extraídas a `i18n/` mediante el script
+- Los cinco idiomas de [General §7](CONSTITUCION-GENERAL.md) obligatorios (español, inglés, francés,
+  italiano y portugués de Brasil), con las cadenas extraídas a `i18n/` mediante el script
   `tools/extract_i18n.gd`. Ningún texto incrustado en escenas ni en scripts.
 
 ## 6. Rendimiento

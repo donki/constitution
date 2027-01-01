@@ -174,7 +174,7 @@ El detalle y el cómo, en la sección 9 del submódulo de gobernanza.
    MAUI, `IsPassword` alternado con un botón. *(Decisión de Josep del 2026-09-16.)*
 7. **Toda aplicación enseña sus novedades.** Tiene una pantalla (o diálogo) de **Novedades** con lo
    que cambió en las **cinco últimas versiones**, de la más nueva a la más antigua, sacado del
-   CHANGELOG y escrito para el usuario (qué nota él, no cómo está hecho), en los dos idiomas. **Sale
+   CHANGELOG y escrito para el usuario (qué nota él, no cómo está hecho), en los cinco idiomas (§7). **Sale
    sola la primera vez que se abre la aplicación tras instalar una versión nueva**: se guarda la
    última versión vista y, si la instalada es distinta, se muestra y se actualiza; al cerrarla no
    vuelve a salir hasta la siguiente versión. Además se puede abrir cuando se quiera desde el menú o
@@ -263,9 +263,29 @@ El detalle y el cómo, en la sección 9 del submódulo de gobernanza.
 
 ## 7. Idiomas
 
-- Mínimo obligatorio: **español (es-ES)** e **inglés (en-US)**.
+- **Cinco idiomas obligatorios en toda aplicación** *(Josep, 2027-01-01)*:
+
+  | Idioma | Código | Carpeta de recursos en Android |
+  |---|---|---|
+  | Español | `es` (tienda `es-ES`) | `values-es` |
+  | Inglés | `en` (tienda `en-US`) | `values` |
+  | Francés | `fr` (tienda `fr-FR`) | `values-fr` |
+  | Italiano | `it` (tienda `it-IT`) | `values-it` |
+  | Portugués de Brasil | `pt-BR` | `values-pt` |
+
+- **Qué va en los cinco**: toda la interfaz (también notificaciones, menús de la bandeja, widgets,
+  errores, guía, novedades y aviso legal) y las **fichas y notas de versión de las tiendas**. El
+  `PRIVACY.md`, la web y la documentación siguen, como mínimo, en español e inglés.
+- **Detección**: en el primer arranque se usa el idioma del sistema si es uno de los cinco (cualquier
+  `pt` lleva a `pt-BR`); si no, inglés. En Ajustes, el selector ofrece «Sistema» y los cinco, cada uno
+  con su nombre en su propio idioma.
+- **Un solo registro por idioma**: trato de «tú» en español, *tu* en italiano, *vous* en francés y
+  *você* en portugués. Los nombres de las aplicaciones no se traducen.
+- **Las pruebas lo vigilan**: las cinco tablas tienen las mismas claves, ningún texto vacío y los
+  mismos huecos (`{0}`, `%s`); y se mira que los textos largos no se corten.
+- Una aplicación que ya existía se pone al día en su siguiente versión; una nueva nace con los cinco.
 - Ningún texto va incrustado en el código: todo pasa por el servicio de localización.
-- Los idiomas nuevos se proponen en [WISHLIST.md](WISHLIST.md) antes de comprometerse.
+- Otros idiomas se proponen en [WISHLIST.md](WISHLIST.md) antes de comprometerse.
 
 ## 8. Calidad y entrega
 
@@ -277,7 +297,7 @@ Una tarea está **terminada** cuando:
 - [ ] Se ha probado en dispositivo real, no solo en emulador.
 - [ ] Si la aplicación sincroniza, se ha probado **en dos dispositivos con la misma cuenta**: en uno
       solo no se ve nada de lo que puede fallar.
-- [ ] Los textos están en los dos idiomas.
+- [ ] Los textos están en los cinco idiomas (§7).
 - [ ] **Si es una funcionalidad nueva, llega con sus pruebas**: las de lógica en el banco de la app
       (§8.6) y las **E2E** en sus pruebas de interfaz (§8.7), en la misma versión. *(Josep, 2026-10-06.)*
 - [ ] Está commiteada.
@@ -315,11 +335,13 @@ enlaces a sus tiendas y a las releases de GitHub:
 
 Cuando una aplicación se publica en una tienda nueva, el README se actualiza en el mismo commit.
 
-### 8.2 Fichas de tienda en castellano e inglés (Microsoft Store y extensiones)
+### 8.2 Fichas de tienda en los cinco idiomas (Microsoft Store y extensiones)
 
 Toda aplicación que va a la **Microsoft Store**, y toda **extensión de navegador** que va a una tienda
 (**Edge Add-ons**, **Chrome Web Store**, **Firefox Add-ons**), tiene sus fichas en `.md` dentro del
-repo, **una en castellano y otra en inglés**, listas para pegar campo a campo:
+repo, **una por cada idioma de §7** (`ficha-es-ES.md`, `ficha-en-US.md`, `ficha-fr-FR.md`,
+`ficha-it-IT.md` y `ficha-pt-BR.md`), listas para pegar campo a campo. Abajo se nombran las dos
+primeras; las otras tres siguen el mismo patrón:
 
 - Microsoft Store: `store/microsoft/ficha-es-ES.md` y `ficha-en-US.md` (nombre, descripción,
   características, notas de la versión, palabras clave, imágenes).
@@ -335,7 +357,7 @@ Las **imágenes** de la extensión (capturas 1280×800 y mosaicos 440×280 y 140
 `store/edge/imagenes/es-ES/` y `en-US/`, hechas con el código real de la extensión y datos
 inventados sobre un sitio de ejemplo (nunca datos reales ni marcas ajenas).
 
-Las dos versiones dicen lo mismo, y se actualizan en el mismo commit que el cambio que las deja
+Todas las versiones dicen lo mismo, y se actualizan en el mismo commit que el cambio que las deja
 viejas: una función que desaparece (Windows Hello en sOC Credentials, 2026-09-24) sale también de
 las fichas. Los límites de cada tienda se respetan en el propio paquete (la descripción corta de la
 extensión, 132 caracteres como máximo; el zip de las tiendas, sin el campo `key`). Referencia:
@@ -394,7 +416,7 @@ Referencia: `Mobile/Credentials/PRIVACY.md`.
 entero con un solo `dotnet test` (proyecto `<App>.Tests`, xUnit, en la solución de la app).
 
 - **Qué se prueba**: la lógica (servicios, modelos, cálculos, formatos, parsers, importadores,
-  cifrado, reglas de negocio, que las traducciones es/en tengan las mismas claves…). La interfaz no
+  cifrado, reglas de negocio, que las cinco traducciones tengan las mismas claves…). La interfaz no
   se prueba aquí; para que la lógica se pueda probar, se saca de las páginas a clases propias.
 - **Pruebas de verdad**: comprueban resultados, casos límite y errores; nada de pruebas que solo
   suben el número. Una prueba que encuentra un fallo real se queda, y el fallo se arregla.
@@ -445,7 +467,7 @@ pruebas de lógica (§8.6).
   drivers en `APPIUM_HOME=D:\dev\appium-home`; pruebas en C# con `Appium.WebDriver`); en Windows,
   **FlaUI** (UIA3). Licencias Apache 2.0 y MIT.
 - **Tanda mínima**: la app arranca y llega a su pantalla principal; cada entrada del menú abre su
-  pantalla; el botón de atrás según Mobile §7; cambio de idioma es/en; alta y borrado de un
+  pantalla; el botón de atrás según Mobile §7; cambio a cada uno de los cinco idiomas; alta y borrado de un
   elemento de prueba; en Android, la letra al 145 % sin textos que se salgan o se recorten (lo que
   la prueba no puede ver, como una elipsis dentro de su fila, se sigue mirando a ojo).
 - **Identificadores**: lo que se pulsa lleva `AutomationId` (en WPF, `x:Name` o
