@@ -10,7 +10,7 @@
 > Lo que es de una sola aplicación está en el `CONSTITUCION.md` de su repositorio
 > ([General §10](CONSTITUCION-GENERAL.md)).
 >
-> **Última actualización: 2027-01-01**
+> **Última actualización: 2027-01-02**
 
 ---
 
@@ -157,6 +157,12 @@
      la Android Developer Console, aportando un APK firmado con ella
      (certificado en `GooglePlayConsole/upload_certificate_socratic.pem`).
    - Referencia: https://developer.android.com/developer-verification/guides/google-play-console
+6. **Una aplicación de Play no se actualiza sola por otra vía** (2027-01-02). `REQUEST_INSTALL_PACKAGES`
+   no se puede usar para actualizarse a sí misma ni para llevar otros APK dentro. El aviso de versión
+   nueva ([General §6.16](CONSTITUCION-GENERAL.md)) abre la ficha de Play en el paquete de Play; la
+   descarga del APK va solo en el paquete de GitHub, y se separa **al compilar**, no con una comprobación
+   en marcha.
+   - Referencia: https://support.google.com/googleplay/android-developer/answer/16558241
 
 ## 6. Publicación
 

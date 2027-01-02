@@ -15,7 +15,7 @@
 > `constitution/`. **Se editan aquí**: una copia suelta en la carpeta de trabajo se queda vieja sin
 > que nadie se entere.
 >
-> **Última actualización: 2027-01-01**
+> **Última actualización: 2027-01-02**
 
 ---
 
@@ -260,6 +260,38 @@ El detalle y el cómo, en la sección 9 del submódulo de gobernanza.
     propio que dibuje lo mismo; en **MAUI para Windows**, la bandeja abre un menú WinUI
     (`MenuFlyout`) con estos colores y medidas en lugar del menú Win32. Las aplicaciones Android
     no tienen menús contextuales: sus acciones van en botones con icono (§6.1).
+15. **«Acerca de» es igual en todas las aplicaciones: el de File Manager** (Josep, 2027-01-01). Mismo
+    orden, colores, tamaños y espaciados; solo cambian el icono, el nombre, la descripción, la versión y
+    los idiomas. Tarjetas redondeadas, en este orden:
+    1. **Principal**: icono en su cuadrado redondeado índigo, nombre en índigo, «Versión AAAA.MM.DD.NN»,
+       descripción corta y «Socratic», todo centrado.
+    2. **Contacto** (sobre): botón con borde índigo y el correo; debajo, «Toca para enviar un correo
+       electrónico».
+    3. **Idioma** (globo): un botón por idioma con su bandera plana y su nombre; el elegido, relleno de
+       índigo; debajo, «Selecciona tu idioma preferido».
+    4. **Privacidad** (candado, título en verde): el texto común. Si la aplicación saca algún dato del
+       dispositivo por su función, aquí dice qué sale y por qué.
+    5. **Licencia** (documento): la frase de la licencia MIT y «MIT License · Copyright © <año> Socratic».
+    6. **Aviso legal** (balanza, título en rojo): los dos párrafos comunes y la franja roja «Uso bajo tu
+       propio riesgo».
+    7. Botón «← Volver», índigo y a todo el ancho.
+
+    Los avisos que una aplicación necesita (no da consejo médico, no garantiza el auxilio…) van como un
+    párrafo más dentro de Privacidad o de Aviso legal, sin tarjetas nuevas. La que no lo cumpla se corrige
+    la próxima vez que se toque. Referencias: `Mobile/FileManager/Pages/AboutPage.xaml` y, para la suite de
+    personas mayores, `Mobile/Shared/Senior/AboutPage.cs`.
+16. **Toda aplicación detecta si hay versión nueva** y se actualiza o guía la actualización (Josep,
+    2027-01-02), en Android y en Windows. Amplía la sección 15 de [constitucion.md](constitucion.md):
+    - **Cada copia se actualiza por donde se instaló.** La de Google Play o Microsoft Store avisa y abre
+      su ficha; la de GitHub u OneDrive mira la última release pública del repositorio, enseña las
+      novedades y, con el sí de la persona, descarga e instala. La instalación la confirma siempre ella.
+    - **El paquete de Google Play no lleva código para descargar ni instalar APK, ni el permiso
+      `REQUEST_INSTALL_PACKAGES`**: Google prohíbe actualizarse por otra vía ([Mobile §5](CONSTITUCION-MOBILE.md)).
+    - Se comprueba al abrir y, como mucho, **una vez al día**. La petición no lleva ningún dato del
+      usuario ni del dispositivo.
+    - El aviso no estorba y se puede posponer: no vuelve hasta la versión siguiente o pasados **siete
+      días**.
+    - Sin red, o si la comprobación falla, la aplicación sigue igual y **no enseña ningún error**.
 
 ## 7. Idiomas
 
